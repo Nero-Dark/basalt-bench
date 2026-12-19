@@ -18,6 +18,7 @@ The issue **title** is for humans only (`Benchmark: <model> — <tok/s> tok/s`).
 |---|---|---|
 | `Model` | yes | model name, e.g. `Qwen4-35B-A3B` |
 | `GPU` | no | GPU name as reported by the engine |
+| `Engine` | no | Basalt engine version the score was measured on, e.g. `0.9.0` |
 | `Tokens per second` | yes | decimal, e.g. `42.7` |
 | `Time to first token (ms)` | no | integer milliseconds |
 | `Hub version` | no | `x.y.z` |
@@ -29,14 +30,15 @@ Example body:
 ```
 Model: Qwen4-35B-A3B
 GPU: NVIDIA GeForce RTX 5090
+Engine: 0.9.0
 Tokens per second: 42.7
 Time to first token (ms): 310
 Hub version: 1.0.3
 Date: 2026-12-19
 ```
 
-Issues missing `Model` or `Tokens per second` (or with a non-numeric speed) are skipped by the parser. Exact duplicates (same model, GPU, speed, date) are collapsed. Sorting: tokens/sec desc → date desc → model asc.
+Issues missing `Model` or `Tokens per second` (or with a non-numeric speed) are skipped by the parser. Exact duplicates (same model, GPU, engine version, speed, date) are collapsed. Sorting: tokens/sec desc → date desc → model asc.
 
 ## Privacy
 
-Scores contain only: model name, GPU name, tokens/sec, time-to-first-token, hub version, and date. Never usernames, file paths, IP addresses, or hostnames.
+Scores contain only: model name, GPU name, engine version, tokens/sec, time-to-first-token, hub version, and date. Never usernames, file paths, IP addresses, or hostnames.
